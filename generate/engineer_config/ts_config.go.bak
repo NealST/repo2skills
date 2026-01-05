@@ -1,0 +1,134 @@
+package engineer_config
+
+import (
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"path/filepath"
+	"r2s/generate/utils"
+	"time"
+)
+
+type MarkdownMetaData struct {
+	Name        string `yaml:"name"`
+	Description string `yaml:"description"`
+	UpdatedAt   string `yaml:"updated_at"`
+}
+
+type TSconfigDoc struct {
+	Metadata      MarkdownMetaData
+	ConfigContent string
+	Descriptions  map[string]interface{}
+}
+
+func readTSConfig(repoPath string) (string, error) {
+	tsconfigPath := filepath.Join(repoPath, "tsconfig.json")
+	if _, err := os.Stat(tsconfigPath); os.IsNotExist(err) {
+		return "", nil
+	}
+	content, err := os.ReadFile(tsconfigPath)
+	if err != nil {
+		return "", err
+	}
+	formatted, err := utils.FormatJSON(content)
+	if err != nil {
+		return "", fmt.Errorf("failed to format tsconfig.json: %v", err)
+	}
+	return formatted, nil
+}
+
+func parseCompilerOptionsDescriptions(schema map[string]interface{}) map[string]interface{} {
+	descriptions := make(map[string]interface{})
+
+	definitions, ok := utils.GetNestedMap(schema, "definitions")
+	if !ok {
+		return descriptions
+	}
+
+	compilerOpts, ok := utils.GetNestedMap(definitions, "compilerOptionsDefinition")
+	if !ok {
+		return descriptions
+	}
+
+	props, ok := utils.GetNestedMap(compilerOpts, "properties")
+	if !ok {
+		return descriptions
+	}
+
+	compilerOptions, ok := utils.GetNestedMap(props, "compilerOptions")
+	if !ok {
+		return descriptions
+	}
+
+	properties, ok := utils.GetNestedMap(compilerOptions, "properties")
+	if !ok {
+		return descriptions
+	}
+
+	// 提取描述信息
+	for key, val := range properties {
+		propMap, ok := utils.GetNestedMap(properties, key)
+		if !ok {
+			continue
+		}
+
+		descriptions[key] = propMap
+	}
+
+	return descriptions
+}
+
+func fetchTSConfigSchema() (map[string]interface{}, error) {
+	schemaURL := "https://json.schemastore.org/tsconfig.json"
+
+	resp, err := http.Get(schemaURL)
+	if err != nil {
+		return nil, fmt.Errorf("failed to fetch tsconfig schema: %v", err)
+	}
+
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read tsconfig schema response body: %v", err)
+	}
+	var schema map[string]interface{}
+	if err := json.Unmarshal(body, &schema); err != nil {
+		return nil, fmt.Errorf("failed to unmarshal tsconfig schema JSON: %v", err)
+	}
+
+	return schema, nil
+}
+
+func generateTSConfigSkill(repoPath string) (string, error) {
+	// 读取项目的 tsconfig.json 文件
+	configContent, err := readTSConfig(repoPath)
+	if err != nil {
+		return "", fmt.Errorf("failed to read tsconfig.json: %v", err)
+	}
+	// 获取 typescript 官方配置 schema
+	schema, err := fetchTSConfigSchema()
+	if err != nil {
+		return "", fmt.Errorf("failed to fetch tsconfig schema: %v", err)
+	}
+
+	// 解析配置项描述
+	configDescriptions := parseCompilerOptionsDescriptions(schema)
+
+	// 构建文档对象
+	doc := TSconfigDoc{
+		Metadata: MarkdownMetaData{
+			Name:        "tsconfig 配置",
+			Description: "typescript 工程编译配置",
+			UpdatedAt:   time.Now().Format("2006-01-02 15:04:05"),
+		},
+		ConfigContent: configContent,
+		Descriptions:  configDescriptions,
+	}
+
+	// 生成 markdown
+	markdown := GenerateMarkdown(doc)
+
+}
