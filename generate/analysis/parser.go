@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"r2s/generate/model"
+	"github.com/NealST/repo2skills/generate/model"
 
 	sitter "github.com/smacker/go-tree-sitter"
 	"github.com/smacker/go-tree-sitter/golang"

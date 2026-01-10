@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"r2s/generate/model"
+	"github.com/NealST/repo2skills/generate/model"
 )
 
 // GenerateHub generates the PROJECT_SKILLS.md file.

@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"r2s/generate/model"
+	"github.com/NealST/repo2skills/generate/model"
 )
 
 // MapArchitecture performs the Architecture Topology (Stage 2).

@@ -1,4 +1,4 @@
-module r2s
+module github.com/NealST/repo2skills
 
 go 1.25.1
 

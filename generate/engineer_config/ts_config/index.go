@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
-	"r2s/generate/model"
+	"github.com/NealST/repo2skills/generate/model"
 	"time"
 
 	"github.com/tidwall/gjson"

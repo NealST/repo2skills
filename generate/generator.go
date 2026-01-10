@@ -3,17 +3,17 @@ package generate
 import (
 	"fmt"
 
-	"r2s/generate/analysis"
-	"r2s/generate/config"
-	"r2s/generate/engineer_config/package_json"
-	"r2s/generate/engineer_config/ts_config"
-	"r2s/generate/git"
-	"r2s/generate/llm"
-	"r2s/generate/model"
-	"r2s/generate/reconnaissance"
-	"r2s/generate/state"
-	"r2s/generate/synthesis"
-	"r2s/generate/topology"
+	"github.com/NealST/repo2skills/generate/analysis"
+	"github.com/NealST/repo2skills/generate/config"
+	"github.com/NealST/repo2skills/generate/engineer_config/package_json"
+	"github.com/NealST/repo2skills/generate/engineer_config/ts_config"
+	"github.com/NealST/repo2skills/generate/git"
+	"github.com/NealST/repo2skills/generate/llm"
+	"github.com/NealST/repo2skills/generate/model"
+	"github.com/NealST/repo2skills/generate/reconnaissance"
+	"github.com/NealST/repo2skills/generate/state"
+	"github.com/NealST/repo2skills/generate/synthesis"
+	"github.com/NealST/repo2skills/generate/topology"
 )
 
 func GenerateSourceCodeSkills(repoPath string, appConfig *config.AppConfig, forceFull bool) {

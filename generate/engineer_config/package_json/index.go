@@ -14,7 +14,7 @@ import (
 	"github.com/tidwall/gjson"
 	"gopkg.in/yaml.v3"
 
-	"r2s/generate/model"
+	"github.com/NealST/repo2skills/generate/model"
 )
 
 type PackageJsonDoc struct {

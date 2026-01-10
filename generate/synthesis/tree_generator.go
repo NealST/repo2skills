@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"r2s/generate/utils"
+	"github.com/NealST/repo2skills/generate/utils"
 	"sort"
 	"strings"
 )

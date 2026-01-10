@@ -3,7 +3,7 @@ package config
 import (
 	"fmt"
 	"os"
-	"r2s/generate/model"
+	"github.com/NealST/repo2skills/generate/model"
 
 	"github.com/charmbracelet/huh"
 )

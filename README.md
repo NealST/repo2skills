@@ -17,9 +17,42 @@
 
 ## Installation
 
+### Method 1: Using `go install` (Recommended for Go users)
+
 ```bash
 go install github.com/NealST/repo2skills@latest
 ```
+
+This will install the `r2s` binary to your `$GOPATH/bin` directory (usually `~/go/bin`). Make sure this directory is in your `PATH`.
+
+> [!NOTE]
+> This requires the project to be available at the specified URL. If you are developing locally, use the "Build from Source" method.
+
+### Method 2: Build from Source
+
+If you want to build the latest version from source:
+
+```bash
+# Clone the repository
+git clone https://github.com/NealST/repo2skills.git
+cd repo2skills
+
+# Build the binary
+go build -o r2s .
+
+# (Optional) Move the binary to a directory in your PATH
+sudo mv r2s /usr/local/bin/
+# Or for user-only installation:
+# mv r2s ~/bin/  # Make sure ~/bin is in your PATH
+```
+
+### Method 3: Download Pre-built Binaries
+
+Pre-built binaries for various platforms will be available in the [Releases](https://github.com/NealST/repo2skills/releases) page (coming soon).
+
+1. Download the appropriate binary for your platform
+2. Extract the archive
+3. Move the binary to a directory in your `PATH`
 
 ## Usage
 

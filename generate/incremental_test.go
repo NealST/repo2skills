@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"r2s/generate/config"
-	"r2s/generate/model"
-	"r2s/generate/state"
+	"github.com/NealST/repo2skills/generate/config"
+	"github.com/NealST/repo2skills/generate/model"
+	"github.com/NealST/repo2skills/generate/state"
 
 	gogit "github.com/go-git/go-git/v5"
 	"github.com/go-git/go-git/v5/plumbing/object"

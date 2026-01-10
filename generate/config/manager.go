@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"r2s/generate/model"
+	"github.com/NealST/repo2skills/generate/model"
 
 	"github.com/spf13/viper"
 )

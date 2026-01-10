@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"r2s/generate/llm"
-	"r2s/generate/model"
+	"github.com/NealST/repo2skills/generate/llm"
+	"github.com/NealST/repo2skills/generate/model"
 )
 
 // GenerateSpokes generates the individual skills/*.md files.

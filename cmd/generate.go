@@ -6,8 +6,8 @@ package cmd
 import (
 	"fmt"
 	"os"
-	"r2s/generate"
-	"r2s/generate/config"
+	"github.com/NealST/repo2skills/generate"
+	"github.com/NealST/repo2skills/generate/config"
 
 	"github.com/spf13/cobra"
 )
